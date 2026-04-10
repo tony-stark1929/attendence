@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background-color: #e8f3ff;
+  color: #0f172a;
+  background-image:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 24%),
+    radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.12), transparent 26%),
+    radial-gradient(circle at 90% 6%, rgba(59, 130, 246, 0.08), transparent 20%),
+    linear-gradient(180deg, rgba(235, 248, 255, 0.92), rgba(235, 248, 255, 1) 60%);
+}
+
+.dark body {
+  background-color: #020617;
+  color: #f8fafc;
+  background-image:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 24%),
+    radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.98), rgba(10, 14, 33, 0.98));
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.24);
+  color: #111827;
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -150% 0; }
+  100% { background-position: 150% 0; }
+}
+
+.floating-blob {
+  animation: float-up 8s ease-in-out infinite;
+}
+
+.shimmer-glow {
+  background: linear-gradient(120deg, rgba(56,189,248,0.08), rgba(14,165,233,0.18), rgba(59,130,246,0.08));
+  background-size: 200% 200%;
+  animation: shimmer 6s linear infinite;
+}
+
+.surface-card {
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(22px);
+}
+
+.dark .surface-card {
+  background: rgba(15, 23, 42, 0.82);
+}
